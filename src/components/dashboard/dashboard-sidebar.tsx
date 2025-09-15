@@ -15,11 +15,18 @@ import {
   SidebarSeparator,
 } from "../ui/sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
-import { Award, HeartPulse, LogOut, PanelLeft, MessageSquareWarning } from "lucide-react";
+import { Award, HeartPulse, LogOut, PanelLeft, MessageSquareWarning, Phone, Globe } from "lucide-react";
 import { Button } from "../ui/button";
 import { useSidebar } from "../ui/sidebar";
 import Link from "next/link";
-import { SosTab } from "./sos-tab";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 // This is a placeholder for the actual props that would be passed from the main client component
 interface DashboardSidebarProps {
@@ -33,6 +40,11 @@ export function DashboardSidebar({ onPsychoSafetyToggle, onIssueNft, onSos }: Da
   const { toggleSidebar, state } = useSidebar();
   const searchParams = useSearchParams();
   const username = searchParams.get("username") || "Guest";
+
+  const handleEmergencyCall = () => {
+    console.log("Simulating emergency call to police...");
+    alert("Simulating emergency call to police...");
+  }
 
   return (
     <Sidebar>
@@ -82,7 +94,39 @@ export function DashboardSidebar({ onPsychoSafetyToggle, onIssueNft, onSos }: Da
                      <span>Send SOS</span>
                    </SidebarMenuButton>
                  </SidebarMenuItem>
+                 <SidebarMenuItem>
+                   <SidebarMenuButton onClick={handleEmergencyCall} tooltip="Emergency Call">
+                     <Phone />
+                     <span>Emergency Call</span>
+                   </SidebarMenuButton>
+                 </SidebarMenuItem>
               </SidebarMenu>
+            </SidebarGroup>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarGroup>
+                <SidebarGroupLabel>Settings</SidebarGroupLabel>
+                 <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                         <SidebarMenuButton tooltip="Select Language">
+                            <Globe />
+                            <span>Language</span>
+                        </SidebarMenuButton>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent className="w-56 ml-2">
+                        <DropdownMenuLabel>Select a Language</DropdownMenuLabel>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem>English</DropdownMenuItem>
+                        <DropdownMenuItem>Hindi</DropdownMenuItem>
+                        <DropdownMenuItem>Assamese</DropdownMenuItem>
+                        <DropdownMenuItem>Bengali</DropdownMenuItem>
+                        <DropdownMenuItem>Manipuri (Meitei)</DropdownMenuItem>
+                        <DropdownMenuItem>Mizo</DropdownMenuItem>
+                        <DropdownMenuItem>Khasi</DropdownMenuItem>
+                        <DropdownMenuItem>Garo</DropdownMenuItem>
+                        <DropdownMenuItem>Nagamese</DropdownMenuItem>
+                    </DropdownMenuContent>
+                </DropdownMenu>
             </SidebarGroup>
           </SidebarMenuItem>
         </SidebarMenu>
