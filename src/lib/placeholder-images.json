@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "nft-certificate-badge",
+      "description": "A futuristic digital badge for the NFT certificate.",
+      "imageUrl": "https://picsum.photos/seed/nftbadge/200/200",
+      "imageHint": "digital badge"
+    }
+  ]
 }
