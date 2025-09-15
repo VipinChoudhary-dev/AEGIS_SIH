@@ -14,19 +14,21 @@ import {
   SidebarSeparator,
 } from "../ui/sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
-import { Bell, Award, HeartPulse, LogOut, PanelLeft } from "lucide-react";
+import { Award, HeartPulse, LogOut, PanelLeft, MessageSquareWarning } from "lucide-react";
 import { Button } from "../ui/button";
 import { useSidebar } from "../ui/sidebar";
 import Link from "next/link";
+import { SosTab } from "./sos-tab";
 
 // This is a placeholder for the actual props that would be passed from the main client component
 interface DashboardSidebarProps {
   onPsychoSafetyToggle?: (enabled: boolean) => void;
   onIssueNft?: () => void;
+  onSos?: () => void;
 }
 
 
-export function DashboardSidebar({ onPsychoSafetyToggle, onIssueNft }: DashboardSidebarProps) {
+export function DashboardSidebar({ onPsychoSafetyToggle, onIssueNft, onSos }: DashboardSidebarProps) {
   const { toggleSidebar, state } = useSidebar();
   const searchParams = useSearchParams();
   const username = searchParams.get("username") || "Guest";
@@ -71,6 +73,12 @@ export function DashboardSidebar({ onPsychoSafetyToggle, onIssueNft }: Dashboard
                    <SidebarMenuButton onClick={onIssueNft} tooltip="Issue Collectible">
                      <Award />
                      <span>Issue Collectible</span>
+                   </SidebarMenuButton>
+                 </SidebarMenuItem>
+                  <SidebarMenuItem>
+                   <SidebarMenuButton onClick={onSos} tooltip="Send SOS Alert">
+                     <MessageSquareWarning />
+                     <span>Send SOS</span>
                    </SidebarMenuButton>
                  </SidebarMenuItem>
               </SidebarMenu>
