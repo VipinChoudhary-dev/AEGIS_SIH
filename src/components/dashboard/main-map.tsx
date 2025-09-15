@@ -7,7 +7,6 @@ import {
   InfoWindow,
   useMapsLibrary,
   useMap,
-  Polygon,
 } from "@vis.gl/react-google-maps";
 import { useEffect, useState, useMemo } from "react";
 import type { Incident } from "@/lib/mock-data";
@@ -83,7 +82,7 @@ export function MainMap({ onUserPositionChange, userPosition }: MainMapProps) {
       >
         <HeatmapLayer />
 
-        <Polygon
+        <Map.Polygon
           paths={DANGER_ZONE_POLYGON}
           strokeColor="#FF0000"
           strokeOpacity={0.6}
