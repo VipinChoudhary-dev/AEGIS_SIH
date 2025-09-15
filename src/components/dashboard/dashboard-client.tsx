@@ -14,6 +14,7 @@ import { useToast } from "@/hooks/use-toast";
 import { SosTab } from "./sos-tab";
 import { PsychoSafetyCard } from "./psycho-safety-card";
 import { DashboardSidebar } from "./dashboard-sidebar";
+import { SidebarInset } from "../ui/sidebar";
 
 export function DashboardClient({ 
     username,
@@ -104,20 +105,22 @@ export function DashboardClient({
         onPsychoSafetyToggle={handlePsychoSafetyToggle} 
         onSos={handleStealthSOS}
       />
-      <div className="h-dvh flex flex-col p-4 gap-4">
-        <div className="flex-1 relative rounded-lg overflow-hidden shadow-2xl border border-white/10">
-          <MainMap userPosition={userPosition} onUserPositionChange={handleUserPositionChange} />
-          <div className="absolute top-4 left-4 grid gap-4">
-             <SosTab onSos={handleStealthSOS} isPending={isPending}/>
-             <PsychoSafetyCard
-                isEnabled={isPsychoSafetyEnabled}
-                isDistressDetected={isDistressDetected}
-                onToggle={handlePsychoSafetyToggle}
-                onMarkSafe={() => setIsDistressDetected(false)}
-             />
-          </div>
+      <SidebarInset>
+        <div className="h-dvh flex flex-col p-4 gap-4">
+            <div className="flex-1 relative rounded-lg overflow-hidden shadow-2xl border border-white/10">
+            <MainMap userPosition={userPosition} onUserPositionChange={handleUserPositionChange} />
+            <div className="absolute top-4 left-4 grid gap-4">
+                <SosTab onSos={handleStealthSOS} isPending={isPending}/>
+                <PsychoSafetyCard
+                    isEnabled={isPsychoSafetyEnabled}
+                    isDistressDetected={isDistressDetected}
+                    onToggle={handlePsychoSafetyToggle}
+                    onMarkSafe={() => setIsDistressDetected(false)}
+                />
+            </div>
+            </div>
         </div>
-      </div>
+      </SidebarInset>
       <GuardianAngelModal
         isOpen={isGuardianModalOpen}
         onClose={() => setIsGuardianModalOpen(false)}
