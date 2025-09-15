@@ -15,6 +15,7 @@ import { SosTab } from "./sos-tab";
 import { PsychoSafetyCard } from "./psycho-safety-card";
 import { DashboardSidebar } from "./dashboard-sidebar";
 import { SidebarInset } from "../ui/sidebar";
+import { EmergencyCallModal } from "./emergency-call-modal";
 
 export function DashboardClient({ 
     username,
@@ -28,6 +29,7 @@ export function DashboardClient({
   const [isDistressDetected, setIsDistressDetected] = useState(false);
   const [guardianAngelWarning, setGuardianAngelWarning] = useState<CustomizeGuardianAngelWarningOutput | null>(null);
   const [isGuardianModalOpen, setIsGuardianModalOpen] = useState(false);
+  const [isEmergencyCallModalOpen, setIsEmergencyCallModalOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
 
   const { toast } = useToast();
@@ -83,6 +85,20 @@ export function DashboardClient({
     });
   };
 
+  const handleEmergencyCall = () => {
+    setIsEmergencyCallModalOpen(true);
+  };
+  
+  const handleConfirmEmergencyCall = () => {
+    console.log("Simulating emergency call to police...");
+    toast({
+        title: "Emergency Call Placed (Simulation)",
+        description: "Authorities have been notified of your location.",
+        variant: "destructive",
+    });
+    setIsEmergencyCallModalOpen(false);
+  }
+
   const handlePsychoSafetyToggle = (enabled: boolean) => {
     setIsPsychoSafetyEnabled(enabled)
     if(enabled) {
@@ -104,6 +120,7 @@ export function DashboardClient({
         onIssueNft={onIssueNft} 
         onPsychoSafetyToggle={handlePsychoSafetyToggle} 
         onSos={handleStealthSOS}
+        onEmergencyCall={handleEmergencyCall}
       />
       <SidebarInset>
         <div className="h-dvh flex flex-col p-4 gap-4">
@@ -127,6 +144,11 @@ export function DashboardClient({
         warningData={guardianAngelWarning}
         isPending={isPending}
       />
+      <EmergencyCallModal
+        isOpen={isEmergencyCallModalOpen}
+        onClose={() => setIsEmergencyCallModalOpen(false)}
+        onConfirmCall={handleConfirmEmergencyCall}
+       />
     </>
   );
 }

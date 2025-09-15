@@ -33,18 +33,14 @@ interface DashboardSidebarProps {
   onPsychoSafetyToggle?: (enabled: boolean) => void;
   onIssueNft?: () => void;
   onSos?: () => void;
+  onEmergencyCall?: () => void;
 }
 
 
-export function DashboardSidebar({ onPsychoSafetyToggle, onIssueNft, onSos }: DashboardSidebarProps) {
+export function DashboardSidebar({ onPsychoSafetyToggle, onIssueNft, onSos, onEmergencyCall }: DashboardSidebarProps) {
   const { toggleSidebar, state } = useSidebar();
   const searchParams = useSearchParams();
   const username = searchParams.get("username") || "Guest";
-
-  const handleEmergencyCall = () => {
-    console.log("Simulating emergency call to police...");
-    alert("Simulating emergency call to police...");
-  }
 
   return (
     <Sidebar>
@@ -95,7 +91,7 @@ export function DashboardSidebar({ onPsychoSafetyToggle, onIssueNft, onSos }: Da
                    </SidebarMenuButton>
                  </SidebarMenuItem>
                  <SidebarMenuItem>
-                   <SidebarMenuButton onClick={handleEmergencyCall} tooltip="Emergency Call">
+                   <SidebarMenuButton onClick={onEmergencyCall} tooltip="Emergency Call">
                      <Phone />
                      <span>Emergency Call</span>
                    </SidebarMenuButton>
