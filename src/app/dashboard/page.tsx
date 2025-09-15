@@ -28,13 +28,19 @@ function Dashboard() {
   const [isNftIssuing, startNftIssuingTransition] = useTransition();
 
   const handleIssueNft = () => {
+    // Show the dialog immediately
+    setIsNftDialogOpen(true);
+    // Clear previous data and start transition for new data
+    setNftData(null);
     startNftIssuingTransition(async () => {
         const data = await createDigitalIdAndIssueNft(username);
         setNftData(data);
-        setIsNftDialogOpen(true);
     });
   }
 
+  const handleCloseDialog = () => {
+    setIsNftDialogOpen(false);
+  }
 
   return (
     <>
@@ -45,7 +51,7 @@ function Dashboard() {
       <NftCertificateDialog
         isOpen={isNftDialogOpen}
         isPending={isNftIssuing}
-        onClose={() => setIsNftDialogOpen(false)}
+        onClose={handleCloseDialog}
         username={username}
         nftData={nftData}
       />

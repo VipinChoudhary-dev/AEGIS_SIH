@@ -44,6 +44,8 @@ export function NftCertificateDialog({
     });
   };
 
+  const isStillPending = isPending || !nftData;
+
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-lg bg-black/30 backdrop-blur-lg border-white/20">
@@ -54,10 +56,13 @@ export function NftCertificateDialog({
             </div>
           </div>
           <DialogTitle className="text-center text-2xl font-bold">
-            Digital ID Issued!
+            {isStillPending ? "Issuing Digital ID..." : "Digital ID Issued!"}
           </DialogTitle>
           <DialogDescription className="text-center">
-            Congratulations, {username}! Your secure digital identity is ready.
+            {isStillPending 
+              ? "Please wait while we generate your secure credential." 
+              : `Congratulations, ${username}! Your secure digital identity is ready.`
+            }
           </DialogDescription>
         </DialogHeader>
 
@@ -72,10 +77,10 @@ export function NftCertificateDialog({
               className="rounded-full border-4 border-accent shadow-lg"
             />
           )}
-          {isPending || !nftData ? (
-            <div className="w-full space-y-4">
-                <Skeleton className="h-12 w-full" />
-                <Skeleton className="h-12 w-full" />
+          {isStillPending ? (
+            <div className="w-full space-y-4 pt-4">
+                <Skeleton className="h-12 w-full bg-white/10" />
+                <Skeleton className="h-12 w-full bg-white/10" />
             </div>
           ) : (
             <div className="w-full space-y-4 text-sm">
@@ -103,8 +108,8 @@ export function NftCertificateDialog({
         </div>
 
         <DialogFooter>
-          <Button onClick={onClose} className="w-full">
-            Awesome!
+          <Button onClick={onClose} className="w-full" disabled={isStillPending}>
+            {isStillPending ? "Please wait..." : "Awesome!"}
           </Button>
         </DialogFooter>
       </DialogContent>
