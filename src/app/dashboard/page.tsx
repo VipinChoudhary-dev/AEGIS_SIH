@@ -1,6 +1,11 @@
+
+'use client';
 import { DashboardClient } from "@/components/dashboard/dashboard-client";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Suspense } from "react";
+import { Suspense, useState, useTransition } from "react";
+import { NftCertificateDialog } from "@/components/dashboard/nft-certificate-dialog";
+import { createDigitalIdAndIssueNft } from "@/lib/actions";
+import type { CreateDigitalIdOutput } from "@/ai/flows/create-digital-id";
 
 function DashboardFallback() {
   return (
@@ -20,10 +25,32 @@ export default function DashboardPage({
   searchParams: { username?: string };
 }) {
   const username = searchParams.username || "Guest";
+  const [isNftDialogOpen, setIsNftDialogOpen] = useState(false);
+  const [nftData, setNftData] = useState<CreateDigitalIdOutput | null>(null);
+  const [isNftIssuing, startNftIssuingTransition] = useTransition();
+
+  const handleIssueNft = () => {
+    startNftIssuingTransition(async () => {
+        const data = await createDigitalIdAndIssueNft(username);
+        setNftData(data);
+        setIsNftDialogOpen(true);
+    });
+  }
+
 
   return (
     <Suspense fallback={<DashboardFallback />}>
-      <DashboardClient username={username} />
+      <DashboardClient 
+        username={username} 
+        onIssueNft={handleIssueNft}
+      />
+      <NftCertificateDialog
+        isOpen={isNftDialogOpen}
+        isPending={isNftIssuing}
+        onClose={() => setIsNftDialogOpen(false)}
+        username={username}
+        nftData={nftData}
+      />
     </Suspense>
   );
 }

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect, useCallback, useTransition } from "react";
@@ -10,17 +11,22 @@ import { isPointInPolygon } from "@/lib/map-utils";
 import { DANGER_ZONE_POLYGON, MOCK_INCIDENTS } from "@/lib/mock-data";
 import type { CustomizeGuardianAngelWarningOutput } from "@/ai/flows/customize-guardian-angel-warning";
 import { useToast } from "@/hooks/use-toast";
-import { NftCertificateDialog } from "./nft-certificate-dialog";
 import { SosTab } from "./sos-tab";
 import { PsychoSafetyCard } from "./psycho-safety-card";
+import { DashboardSidebar } from "./dashboard-sidebar";
 
-export function DashboardClient({ username }: { username: string }) {
+export function DashboardClient({ 
+    username,
+    onIssueNft,
+}: { 
+    username: string;
+    onIssueNft: () => void;
+}) {
   const [userPosition, setUserPosition] = useState({ lat: 34.048, lng: -118.245 });
   const [isPsychoSafetyEnabled, setIsPsychoSafetyEnabled] = useState(false);
   const [isDistressDetected, setIsDistressDetected] = useState(false);
   const [guardianAngelWarning, setGuardianAngelWarning] = useState<CustomizeGuardianAngelWarningOutput | null>(null);
   const [isGuardianModalOpen, setIsGuardianModalOpen] = useState(false);
-  const [isNftDialogOpen, setIsNftDialogOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
 
   const { toast } = useToast();
@@ -93,6 +99,11 @@ export function DashboardClient({ username }: { username: string }) {
 
   return (
     <>
+      <DashboardSidebar 
+        onIssueNft={onIssueNft} 
+        onPsychoSafetyToggle={handlePsychoSafetyToggle} 
+        onSos={handleStealthSOS}
+      />
       <div className="h-dvh flex flex-col p-4 gap-4">
         <div className="flex-1 relative rounded-lg overflow-hidden shadow-2xl border border-white/10">
           <MainMap userPosition={userPosition} onUserPositionChange={handleUserPositionChange} />
@@ -112,11 +123,6 @@ export function DashboardClient({ username }: { username: string }) {
         onClose={() => setIsGuardianModalOpen(false)}
         warningData={guardianAngelWarning}
         isPending={isPending}
-      />
-      <NftCertificateDialog
-        isOpen={isNftDialogOpen}
-        onClose={() => setIsNftDialogOpen(false)}
-        username={username}
       />
     </>
   );
