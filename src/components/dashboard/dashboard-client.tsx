@@ -3,8 +3,6 @@
 
 import { useState, useEffect, useCallback, useTransition } from "react";
 import { MainMap } from "./main-map";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card";
-import { HeartPulse, ShieldCheck, Siren } from "lucide-react";
 import { GuardianAngelModal } from "./guardian-angel-modal";
 import { getGuardianAngelWarning, logStealthSOS } from "@/lib/actions";
 import { isPointInPolygon } from "@/lib/map-utils";
@@ -16,6 +14,8 @@ import { PsychoSafetyCard } from "./psycho-safety-card";
 import { DashboardSidebar } from "./dashboard-sidebar";
 import { SidebarInset } from "../ui/sidebar";
 import { EmergencyCallModal } from "./emergency-call-modal";
+import { Button } from "../ui/button";
+import { X } from "lucide-react";
 
 export function DashboardClient({ 
     username,
@@ -30,6 +30,8 @@ export function DashboardClient({
   const [guardianAngelWarning, setGuardianAngelWarning] = useState<CustomizeGuardianAngelWarningOutput | null>(null);
   const [isGuardianModalOpen, setIsGuardianModalOpen] = useState(false);
   const [isEmergencyCallModalOpen, setIsEmergencyCallModalOpen] = useState(false);
+  const [isSosCardVisible, setIsSosCardVisible] = useState(false);
+  const [isPsychoSafetyCardVisible, setIsPsychoSafetyCardVisible] = useState(false);
   const [isPending, startTransition] = useTransition();
 
   const { toast } = useToast();
@@ -62,6 +64,8 @@ export function DashboardClient({
       interval = setInterval(() => {
         if (Math.random() < 0.2) { // 20% chance per 5 seconds
           setIsDistressDetected(true);
+          // When distress is auto-detected, show the card
+          setIsPsychoSafetyCardVisible(true);
         }
       }, 5000);
     } else {
@@ -82,6 +86,7 @@ export function DashboardClient({
       if(isDistressDetected) {
         setIsDistressDetected(false);
       }
+      setIsSosCardVisible(false);
     });
   };
 
@@ -118,23 +123,47 @@ export function DashboardClient({
     <>
       <DashboardSidebar 
         onIssueNft={onIssueNft} 
-        onPsychoSafetyToggle={handlePsychoSafetyToggle} 
-        onSos={handleStealthSOS}
+        onPsychoSafetyToggle={() => setIsPsychoSafetyCardVisible(prev => !prev)} 
+        onSosToggle={() => setIsSosCardVisible(prev => !prev)}
         onEmergencyCall={handleEmergencyCall}
       />
       <SidebarInset>
         <div className="h-dvh flex flex-col p-4 gap-4">
             <div className="flex-1 relative rounded-lg overflow-hidden shadow-2xl border border-white/10">
-            <MainMap userPosition={userPosition} onUserPositionChange={handleUserPositionChange} />
-            <div className="absolute top-4 left-4 grid gap-4">
-                <SosTab onSos={handleStealthSOS} isPending={isPending}/>
-                <PsychoSafetyCard
-                    isEnabled={isPsychoSafetyEnabled}
-                    isDistressDetected={isDistressDetected}
-                    onToggle={handlePsychoSafetyToggle}
-                    onMarkSafe={() => setIsDistressDetected(false)}
-                />
-            </div>
+              <MainMap userPosition={userPosition} onUserPositionChange={handleUserPositionChange} />
+              <div className="absolute top-4 left-4 grid gap-4">
+                  {isSosCardVisible && (
+                     <div className="relative">
+                        <SosTab onSos={handleStealthSOS} isPending={isPending}/>
+                        <Button 
+                            variant="ghost" 
+                            size="icon" 
+                            className="absolute -top-2 -right-2 h-6 w-6 bg-black/50 hover:bg-black/80 rounded-full"
+                            onClick={() => setIsSosCardVisible(false)}
+                        >
+                            <X className="h-4 w-4" />
+                        </Button>
+                     </div>
+                  )}
+                  {isPsychoSafetyCardVisible && (
+                    <div className="relative">
+                        <PsychoSafetyCard
+                            isEnabled={isPsychoSafetyEnabled}
+                            isDistressDetected={isDistressDetected}
+                            onToggle={handlePsychoSafetyToggle}
+                            onMarkSafe={() => setIsDistressDetected(false)}
+                        />
+                        <Button 
+                            variant="ghost" 
+                            size="icon" 
+                            className="absolute -top-2 -right-2 h-6 w-6 bg-black/50 hover:bg-black/80 rounded-full"
+                            onClick={() => setIsPsychoSafetyCardVisible(false)}
+                        >
+                            <X className="h-4 w-4" />
+                        </Button>
+                    </div>
+                  )}
+              </div>
             </div>
         </div>
       </SidebarInset>

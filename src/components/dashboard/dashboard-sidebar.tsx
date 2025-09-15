@@ -32,14 +32,14 @@ import { LANGUAGES } from "@/lib/locales/languages";
 
 // This is a placeholder for the actual props that would be passed from the main client component
 interface DashboardSidebarProps {
-  onPsychoSafetyToggle?: (enabled: boolean) => void;
+  onPsychoSafetyToggle?: () => void;
   onIssueNft?: () => void;
-  onSos?: () => void;
+  onSosToggle?: () => void;
   onEmergencyCall?: () => void;
 }
 
 
-export function DashboardSidebar({ onPsychoSafetyToggle, onIssueNft, onSos, onEmergencyCall }: DashboardSidebarProps) {
+export function DashboardSidebar({ onPsychoSafetyToggle, onIssueNft, onSosToggle, onEmergencyCall }: DashboardSidebarProps) {
   const { toggleSidebar, state } = useSidebar();
   const searchParams = useSearchParams();
   const username = searchParams.get("username") || "Guest";
@@ -74,7 +74,7 @@ export function DashboardSidebar({ onPsychoSafetyToggle, onIssueNft, onSos, onEm
               <SidebarMenu>
                  <SidebarMenuItem>
                    <SidebarMenuButton 
-                     onClick={() => onPsychoSafetyToggle?.(true)} 
+                     onClick={onPsychoSafetyToggle} 
                      tooltip={t('enablePsychoSafety')}
                    >
                      <HeartPulse />
@@ -88,7 +88,7 @@ export function DashboardSidebar({ onPsychoSafetyToggle, onIssueNft, onSos, onEm
                    </SidebarMenuButton>
                  </SidebarMenuItem>
                   <SidebarMenuItem>
-                   <SidebarMenuButton onClick={onSos} tooltip={t('sendSosAlert')}>
+                   <SidebarMenuButton onClick={onSosToggle} tooltip={t('sendSosAlert')}>
                      <MessageSquareWarning />
                      <span>{t('sendSOS')}</span>
                    </SidebarMenuButton>
