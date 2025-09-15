@@ -4,18 +4,25 @@
 import React, { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 import en from '@/lib/locales/en.json';
 import hi from '@/lib/locales/hi.json';
+import as from '@/lib/locales/as.json';
+import bn from '@/lib/locales/bn.json';
+import mni from '@/lib/locales/mni.json';
+import lus from '@/lib/locales/lus.json';
+import kha from '@/lib/locales/kha.json';
+import grt from '@/lib/locales/grt.json';
+import nag from '@/lib/locales/nag.json';
 import { LANGUAGES, type LanguageCode } from '@/lib/locales/languages';
 
 const translations: Record<LanguageCode, any> = {
   en,
   hi,
-  as: en, // Fallback to English
-  bn: en, // Fallback to English
-  mni: en, // Fallback to English
-  lus: en, // Fallback to English
-  kha: en, // Fallback to English
-  grt: en, // Fallback to English
-  nag: en, // Fallback to English
+  as,
+  bn,
+  mni,
+  lus,
+  kha,
+  grt,
+  nag,
 };
 
 interface I18nContextType {
