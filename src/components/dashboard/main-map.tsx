@@ -77,10 +77,8 @@ export function MainMap({ onUserPositionChange, userPosition }: MainMapProps) {
 
   if (!apiKey) {
     return (
-      <div className="flex h-full w-full items-center justify-center bg-muted">
-        <p className="text-destructive-foreground bg-destructive p-4 rounded-md">
-          Google Maps API Key is missing. Please set NEXT_PUBLIC_GOOGLE_MAPS_API_KEY in your environment variables.
-        </p>
+      <div className="flex h-full w-full items-center justify-center bg-muted text-muted-foreground">
+        <p>Map cannot be loaded. API key is missing.</p>
       </div>
     );
   }

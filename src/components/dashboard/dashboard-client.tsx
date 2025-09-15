@@ -16,6 +16,7 @@ import { SidebarInset } from "../ui/sidebar";
 import { EmergencyCallModal } from "./emergency-call-modal";
 import { Button } from "../ui/button";
 import { X } from "lucide-react";
+import { MapLegend } from "./map-legend";
 
 export function DashboardClient({ 
     username,
@@ -131,6 +132,7 @@ export function DashboardClient({
         <div className="h-dvh flex flex-col p-4 gap-4">
             <div className="flex-1 relative rounded-lg overflow-hidden shadow-2xl border border-white/10">
               <MainMap userPosition={userPosition} onUserPositionChange={handleUserPositionChange} />
+              <MapLegend />
               <div className="absolute top-4 left-4 grid gap-4">
                   {isSosCardVisible && (
                      <div className="relative">
