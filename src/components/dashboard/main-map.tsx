@@ -5,22 +5,24 @@ import {
   APIProvider,
   Map,
   AdvancedMarker,
+  useMap,
 } from "@vis.gl/react-google-maps";
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState } from "react";
 import { DANGER_ZONE_POLYGON, MOCK_INCIDENTS } from "@/lib/mock-data";
-import type { Incident } from "@/lib/mock-data";
 
 // Since we cannot use hooks directly in the map component, we create sub-components
 function HeatmapLayer() {
-  const [heatmap, setHeatmap] = useState<google.maps.visualization.HeatmapLayer | null>(null);
+  const map = useMap();
 
   useEffect(() => {
+    if (!map) return;
     // Create the heatmap layer
     const heatmapLayer = new google.maps.visualization.HeatmapLayer({
         data: MOCK_INCIDENTS.map(incident => ({
             location: new google.maps.LatLng(incident.position.lat, incident.position.lng),
             weight: incident.weight
         })),
+        map: map,
         radius: 40,
         gradient: [
             "rgba(0, 255, 255, 0)",
@@ -39,16 +41,20 @@ function HeatmapLayer() {
             "rgba(255, 0, 0, 1)",
         ]
     });
-    setHeatmap(heatmapLayer);
-  }, []);
+
+    return () => {
+        heatmapLayer.setMap(null);
+    }
+  }, [map]);
 
   return null; // This component doesn't render anything itself
 }
 
 function DangerZonePolygon() {
-    const [polygon, setPolygon] = useState<google.maps.Polygon | null>(null);
+    const map = useMap();
 
     useEffect(() => {
+        if(!map) return;
         const poly = new google.maps.Polygon({
             paths: DANGER_ZONE_POLYGON,
             strokeColor: "#FF0000",
@@ -56,9 +62,13 @@ function DangerZonePolygon() {
             strokeWeight: 2,
             fillColor: "#FF0000",
             fillOpacity: 0.25,
+            map: map,
         });
-        setPolygon(poly);
-    }, []);
+        
+        return () => {
+            poly.setMap(null);
+        }
+    }, [map]);
 
     return null;
 }
@@ -70,7 +80,6 @@ type MainMapProps = {
 };
 
 export function MainMap({ onUserPositionChange, userPosition }: MainMapProps) {
-  const [map, setMap] = useState<google.maps.Map | undefined>();
   const [apiKey, setApiKey] = useState<string | null>(null);
 
   useEffect(() => {
