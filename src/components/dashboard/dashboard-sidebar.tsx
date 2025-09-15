@@ -94,18 +94,16 @@ export function DashboardSidebar({ onPsychoSafetyToggle, onIssueNft }: Dashboard
             <span className="font-medium truncate">{username}</span>
             <span className="text-xs text-muted-foreground">Safe &#x2022; Verified</span>
           </div>
-          <Link href="/" passHref legacyBehavior>
-            <Button
+          <Button
               asChild
               variant="ghost"
               size="icon"
               className="ml-auto size-7 group-data-[collapsible=icon]:hidden"
             >
-              <a>
+              <Link href="/">
                 <LogOut />
-              </a>
+              </Link>
             </Button>
-          </Link>
         </div>
       </SidebarHeader>
     </Sidebar>
