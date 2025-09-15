@@ -31,7 +31,7 @@ export function LoginForm() {
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             required
-            className="pl-10"
+            className="pl-10 bg-transparent"
           />
         </div>
       </div>

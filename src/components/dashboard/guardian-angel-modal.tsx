@@ -28,10 +28,10 @@ export function GuardianAngelModal({
 }: GuardianAngelModalProps) {
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="sm:max-w-md bg-black/30 backdrop-blur-lg border-white/20">
         <DialogHeader>
           <div className="flex justify-center mb-4">
-            <div className="p-3 bg-destructive/10 rounded-full">
+            <div className="p-3 bg-destructive/20 rounded-full">
               <AlertTriangle className="h-10 w-10 text-destructive" />
             </div>
           </div>
@@ -45,14 +45,14 @@ export function GuardianAngelModal({
         <div className="py-4 space-y-4">
           {isPending || !warningData ? (
              <div className="space-y-4">
-                <Skeleton className="h-8 w-full" />
-                <Skeleton className="h-4 w-3/4" />
-                <Skeleton className="h-4 w-full" />
-                <Skeleton className="h-4 w-1/2" />
+                <Skeleton className="h-8 w-full bg-white/10" />
+                <Skeleton className="h-4 w-3/4 bg-white/10" />
+                <Skeleton className="h-4 w-full bg-white/10" />
+                <Skeleton className="h-4 w-1/2 bg-white/10" />
              </div>
           ) : (
             <>
-              <div className="p-4 bg-secondary rounded-lg">
+              <div className="p-4 bg-secondary/50 rounded-lg">
                 <p className="font-semibold text-foreground text-center">
                   {warningData.warningMessage}
                 </p>

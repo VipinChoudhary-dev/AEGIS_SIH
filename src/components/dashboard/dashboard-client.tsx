@@ -97,11 +97,11 @@ export function DashboardClient({ username }: { username: string }) {
         onIssueNft={() => setIsNftDialogOpen(true)}
       />
       <div className="h-dvh flex flex-col p-4 gap-4">
-        <div className="flex-1 relative rounded-lg overflow-hidden shadow-md">
+        <div className="flex-1 relative rounded-lg overflow-hidden shadow-2xl border border-white/10">
           <MainMap userPosition={userPosition} onUserPositionChange={handleUserPositionChange} />
           {isPsychoSafetyEnabled && (
             <div className="absolute top-4 left-4">
-              <Card className="bg-background/80 backdrop-blur-sm">
+              <Card className="bg-black/30 backdrop-blur-lg border-white/20">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-lg">
                     <HeartPulse className="text-primary" />
@@ -111,8 +111,8 @@ export function DashboardClient({ username }: { username: string }) {
                 </CardHeader>
                 {isDistressDetected && (
                    <CardContent className="flex flex-col gap-4">
-                    <div className="flex items-center gap-2 p-3 rounded-md bg-destructive/10 text-destructive">
-                        <Siren className="h-6 w-6"/>
+                    <div className="flex items-center gap-2 p-3 rounded-md bg-destructive/20 text-destructive-foreground">
+                        <Siren className="h-6 w-6 text-destructive"/>
                         <div className="flex flex-col">
                             <span className="font-bold">Distress Detected!</span>
                             <span className="text-xs">Your Guardian is on alert.</span>
@@ -128,8 +128,8 @@ export function DashboardClient({ username }: { username: string }) {
                 )}
                  {!isDistressDetected && (
                      <CardContent className="flex flex-col gap-4">
-                        <div className="flex items-center gap-2 p-3 rounded-md bg-accent/10 text-accent-foreground">
-                            <ShieldCheck className="h-6 w-6 text-accent"/>
+                        <div className="flex items-center gap-2 p-3 rounded-md bg-green-500/20 text-green-400">
+                            <ShieldCheck className="h-6 w-6 text-green-500"/>
                             <div className="flex flex-col">
                                 <span className="font-bold">You are Protected</span>
                                 <span className="text-xs">Monitoring for signs of distress.</span>
