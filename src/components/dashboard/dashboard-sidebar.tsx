@@ -27,6 +27,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useTranslation } from "../i18n/i18n-provider";
+import { LANGUAGES } from "@/lib/locales/languages";
 
 // This is a placeholder for the actual props that would be passed from the main client component
 interface DashboardSidebarProps {
@@ -41,6 +43,7 @@ export function DashboardSidebar({ onPsychoSafetyToggle, onIssueNft, onSos, onEm
   const { toggleSidebar, state } = useSidebar();
   const searchParams = useSearchParams();
   const username = searchParams.get("username") || "Guest";
+  const { t, setLanguage, language } = useTranslation();
 
   return (
     <Sidebar>
@@ -67,33 +70,33 @@ export function DashboardSidebar({ onPsychoSafetyToggle, onIssueNft, onSos, onEm
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarGroup>
-              <SidebarGroupLabel>Safety Tools</SidebarGroupLabel>
+              <SidebarGroupLabel>{t('safetyTools')}</SidebarGroupLabel>
               <SidebarMenu>
                  <SidebarMenuItem>
                    <SidebarMenuButton 
                      onClick={() => onPsychoSafetyToggle?.(true)} 
-                     tooltip="Enable Psycho-Safety"
+                     tooltip={t('enablePsychoSafety')}
                    >
                      <HeartPulse />
-                     <span>Psycho-Safety</span>
+                     <span>{t('psychoSafety')}</span>
                    </SidebarMenuButton>
                  </SidebarMenuItem>
                  <SidebarMenuItem>
-                   <SidebarMenuButton onClick={onIssueNft} tooltip="Issue Collectible">
+                   <SidebarMenuButton onClick={onIssueNft} tooltip={t('issueCollectible')}>
                      <Award />
-                     <span>Issue Collectible</span>
+                     <span>{t('issueCollectible')}</span>
                    </SidebarMenuButton>
                  </SidebarMenuItem>
                   <SidebarMenuItem>
-                   <SidebarMenuButton onClick={onSos} tooltip="Send SOS Alert">
+                   <SidebarMenuButton onClick={onSos} tooltip={t('sendSosAlert')}>
                      <MessageSquareWarning />
-                     <span>Send SOS</span>
+                     <span>{t('sendSOS')}</span>
                    </SidebarMenuButton>
                  </SidebarMenuItem>
                  <SidebarMenuItem>
-                   <SidebarMenuButton onClick={onEmergencyCall} tooltip="Emergency Call">
+                   <SidebarMenuButton onClick={onEmergencyCall} tooltip={t('emergencyCall')}>
                      <Phone />
-                     <span>Emergency Call</span>
+                     <span>{t('emergencyCall')}</span>
                    </SidebarMenuButton>
                  </SidebarMenuItem>
               </SidebarMenu>
@@ -101,26 +104,22 @@ export function DashboardSidebar({ onPsychoSafetyToggle, onIssueNft, onSos, onEm
           </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarGroup>
-                <SidebarGroupLabel>Settings</SidebarGroupLabel>
+                <SidebarGroupLabel>{t('settings')}</SidebarGroupLabel>
                  <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                         <SidebarMenuButton tooltip="Select Language">
+                         <SidebarMenuButton tooltip={t('selectLanguage')}>
                             <Globe />
-                            <span>Language</span>
+                            <span>{t('language')}</span>
                         </SidebarMenuButton>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent className="w-56 ml-2">
-                        <DropdownMenuLabel>Select a Language</DropdownMenuLabel>
+                        <DropdownMenuLabel>{t('selectLanguage')}</DropdownMenuLabel>
                         <DropdownMenuSeparator />
-                        <DropdownMenuItem>English</DropdownMenuItem>
-                        <DropdownMenuItem>Hindi</DropdownMenuItem>
-                        <DropdownMenuItem>Assamese</DropdownMenuItem>
-                        <DropdownMenuItem>Bengali</DropdownMenuItem>
-                        <DropdownMenuItem>Manipuri (Meitei)</DropdownMenuItem>
-                        <DropdownMenuItem>Mizo</DropdownMenuItem>
-                        <DropdownMenuItem>Khasi</DropdownMenuItem>
-                        <DropdownMenuItem>Garo</DropdownMenuItem>
-                        <DropdownMenuItem>Nagamese</DropdownMenuItem>
+                        {LANGUAGES.map((lang) => (
+                           <DropdownMenuItem key={lang.code} onSelect={() => setLanguage(lang.code)}>
+                            {lang.name}
+                           </DropdownMenuItem>
+                        ))}
                     </DropdownMenuContent>
                 </DropdownMenu>
             </SidebarGroup>
@@ -141,7 +140,7 @@ export function DashboardSidebar({ onPsychoSafetyToggle, onIssueNft, onSos, onEm
           </Avatar>
           <div className="flex flex-col overflow-hidden group-data-[collapsible=icon]:hidden">
             <span className="font-medium truncate">{username}</span>
-            <span className="text-xs text-muted-foreground">Safe &#x2022; Verified</span>
+            <span className="text-xs text-muted-foreground">{t('userStatus')}</span>
           </div>
           <Button
               asChild
