@@ -44,6 +44,31 @@ function HeatmapLayer() {
   return null;
 }
 
+function DangerZonePolygon() {
+    const map = useMap();
+    const maps = useMapsLibrary('maps');
+
+    useEffect(() => {
+        if (!map || !maps) return;
+
+        const polygon = new maps.Polygon({
+            paths: DANGER_ZONE_POLYGON,
+            strokeColor: "#FF0000",
+            strokeOpacity: 0.6,
+            strokeWeight: 2,
+            fillColor: "#FF0000",
+            fillOpacity: 0.1,
+            map: map,
+        });
+
+        return () => {
+            polygon.setMap(null);
+        };
+    }, [map, maps]);
+
+    return null;
+}
+
 export function MainMap({ onUserPositionChange, userPosition }: MainMapProps) {
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
   const [selectedIncident, setSelectedIncident] = useState<Incident | null>(null);
@@ -81,15 +106,7 @@ export function MainMap({ onUserPositionChange, userPosition }: MainMapProps) {
         ]}
       >
         <HeatmapLayer />
-
-        <Map.Polygon
-          paths={DANGER_ZONE_POLYGON}
-          strokeColor="#FF0000"
-          strokeOpacity={0.6}
-          strokeWeight={2}
-          fillColor="#FF0000"
-          fillOpacity={0.1}
-        />
+        <DangerZonePolygon />
 
         {MOCK_INCIDENTS.map((incident) => (
           <AdvancedMarker
