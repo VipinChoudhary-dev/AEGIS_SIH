@@ -6,6 +6,7 @@ import { Suspense, useState, useTransition } from "react";
 import { NftCertificateDialog } from "@/components/dashboard/nft-certificate-dialog";
 import { createDigitalIdAndIssueNft } from "@/lib/actions";
 import type { CreateDigitalIdOutput } from "@/ai/flows/create-digital-id";
+import { useSearchParams } from "next/navigation";
 
 function DashboardFallback() {
   return (
@@ -19,12 +20,9 @@ function DashboardFallback() {
   )
 }
 
-export default function DashboardPage({
-  searchParams,
-}: {
-  searchParams: { username?: string };
-}) {
-  const username = searchParams.username || "Guest";
+function Dashboard() {
+  const searchParams = useSearchParams();
+  const username = searchParams.get('username') || "Guest";
   const [isNftDialogOpen, setIsNftDialogOpen] = useState(false);
   const [nftData, setNftData] = useState<CreateDigitalIdOutput | null>(null);
   const [isNftIssuing, startNftIssuingTransition] = useTransition();
@@ -39,7 +37,7 @@ export default function DashboardPage({
 
 
   return (
-    <Suspense fallback={<DashboardFallback />}>
+    <>
       <DashboardClient 
         username={username} 
         onIssueNft={handleIssueNft}
@@ -51,6 +49,15 @@ export default function DashboardPage({
         username={username}
         nftData={nftData}
       />
+    </>
+  );
+}
+
+
+export default function DashboardPage() {
+  return (
+    <Suspense fallback={<DashboardFallback />}>
+      <Dashboard />
     </Suspense>
   );
 }
