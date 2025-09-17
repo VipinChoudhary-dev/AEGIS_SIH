@@ -1,3 +1,4 @@
+
 {
   "placeholderImages": [
     {
@@ -5,6 +6,12 @@
       "description": "A placeholder QR code for the digital ID.",
       "imageUrl": "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=AegisSecureID-12345",
       "imageHint": "qr code"
+    },
+    {
+      "id": "baby-rhino-nft",
+      "description": "A collectible NFT of a cute baby rhino.",
+      "imageUrl": "https://picsum.photos/seed/rhino/400/400",
+      "imageHint": "baby rhino"
     }
   ]
 }

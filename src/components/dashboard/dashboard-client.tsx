@@ -19,6 +19,7 @@ import { Button } from "../ui/button";
 import { X } from "lucide-react";
 import { MapLegend } from "./map-legend";
 import { NftCertificateDialog } from "./nft-certificate-dialog";
+import { NftCollectibleCard } from "./nft-collectible-card";
 
 export function DashboardClient({ 
     username,
@@ -34,6 +35,7 @@ export function DashboardClient({
   const [isEmergencyCallModalOpen, setIsEmergencyCallModalOpen] = useState(false);
   const [isSosCardVisible, setIsSosCardVisible] = useState(false);
   const [isPsychoSafetyCardVisible, setIsPsychoSafetyCardVisible] = useState(false);
+  const [isCollectibleCardVisible, setIsCollectibleCardVisible] = useState(false);
   const [isIdModalOpen, setIsIdModalOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
 
@@ -151,6 +153,7 @@ export function DashboardClient({
         onSosToggle={() => setIsSosCardVisible(prev => !prev)}
         onEmergencyCall={handleEmergencyCall}
         onViewDigitalId={handleViewDigitalId}
+        onToggleNftCollectible={() => setIsCollectibleCardVisible(prev => !prev)}
       />
       <SidebarInset>
         <div className="h-dvh flex flex-col p-4 gap-4">
@@ -158,6 +161,19 @@ export function DashboardClient({
               <MainMap userPosition={userPosition} onUserPositionChange={handleUserPositionChange} />
               <MapLegend />
               <div className="absolute top-4 left-4 grid gap-4">
+                  {isCollectibleCardVisible && (
+                    <div className="relative">
+                      <NftCollectibleCard />
+                       <Button 
+                          variant="ghost" 
+                          size="icon" 
+                          className="absolute -top-2 -right-2 h-6 w-6 bg-black/50 hover:bg-black/80 rounded-full"
+                          onClick={() => setIsCollectibleCardVisible(false)}
+                      >
+                          <X className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  )}
                   {isSosCardVisible && (
                      <div className="relative">
                         <SosTab onSos={handleStealthSOS} isPending={isPending}/>
