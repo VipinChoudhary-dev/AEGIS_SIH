@@ -1,8 +1,9 @@
+
 {
   "safetyTools": "Hifazot Kora Tools",
   "enablePsychoSafety": "Psycho-Safety Enable Kori Bi",
   "psychoSafety": "Psycho-Safety",
-  "issueCollectible": "Collectible Diya",
+  "issueDigitalId": "Digital ID Diya",
   "sendSosAlert": "SOS Alert Pathai Diya",
   "sendSOS": "SOS Pathai Diya",
   "emergencyCall": "Emergency Call",

@@ -37,16 +37,16 @@ const prompt = ai.definePrompt({
   name: 'createDigitalIdPrompt',
   input: {schema: CreateDigitalIdInputSchema},
   output: {schema: z.object({ digitalSignature: z.string() })},
-  prompt: `You are a highly secure cryptographic hash generator.
+  prompt: `You are a secure digital identity generator for a tourist safety application.
 
-  Your sole purpose is to generate a unique and tamper-proof SHA-256 hash for the given user identity.
+  Your purpose is to generate a unique, secure, and tamper-proof digital signature for a tourist's temporary ID. This signature acts as a blockchain-style entry.
 
-  The hash should be based on the user's name and a secure, unguessable salt.
+  The signature should be a SHA-256 like hash based on the tourist's name and a secure, unguessable salt based on the current timestamp.
 
-  Username: {{username}}
+  Tourist Name: {{username}}
   Timestamp: ${new Date().toISOString()}
 
-  Generate the digital signature.
+  Generate the unique digital signature.
   `,
 });
 

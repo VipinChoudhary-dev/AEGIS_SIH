@@ -15,7 +15,7 @@ import {
   SidebarSeparator,
 } from "../ui/sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
-import { Award, HeartPulse, LogOut, PanelLeft, MessageSquareWarning, Phone, Globe } from "lucide-react";
+import { ShieldCheck, HeartPulse, LogOut, PanelLeft, MessageSquareWarning, Phone, Globe } from "lucide-react";
 import { Button } from "../ui/button";
 import { useSidebar } from "../ui/sidebar";
 import Link from "next/link";
@@ -82,9 +82,9 @@ export function DashboardSidebar({ onPsychoSafetyToggle, onIssueNft, onSosToggle
                    </SidebarMenuButton>
                  </SidebarMenuItem>
                  <SidebarMenuItem>
-                   <SidebarMenuButton onClick={onIssueNft} tooltip={t('issueCollectible')}>
-                     <Award />
-                     <span>{t('issueCollectible')}</span>
+                   <SidebarMenuButton onClick={onIssueNft} tooltip={t('issueDigitalId')}>
+                     <ShieldCheck />
+                     <span>{t('issueDigitalId')}</span>
                    </SidebarMenuButton>
                  </SidebarMenuItem>
                   <SidebarMenuItem>

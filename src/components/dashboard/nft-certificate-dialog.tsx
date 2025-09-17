@@ -10,7 +10,7 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Award, Copy, ShieldCheck, CalendarClock, Fingerprint } from "lucide-react";
+import { Copy, ShieldCheck, CalendarClock, Fingerprint } from "lucide-react";
 import Image from "next/image";
 import { useToast } from "@/hooks/use-toast";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -51,12 +51,12 @@ export function NftCertificateDialog({
       <DialogContent className="sm:max-w-lg bg-black/30 backdrop-blur-lg border-white/20">
         <DialogHeader>
           <div className="flex justify-center mb-4">
-            <div className="p-3 bg-accent/10 rounded-full">
-              <Award className="h-10 w-10 text-accent" />
+            <div className="p-3 bg-primary/10 rounded-full">
+              <ShieldCheck className="h-10 w-10 text-primary" />
             </div>
           </div>
           <DialogTitle className="text-center text-2xl font-bold">
-            {isStillPending ? "Issuing Digital ID..." : "Digital ID Issued!"}
+            {isStillPending ? "Issuing Digital ID..." : "Secure Digital ID Issued!"}
           </DialogTitle>
           <DialogDescription className="text-center">
             {isStillPending 
@@ -74,7 +74,7 @@ export function NftCertificateDialog({
               data-ai-hint={certificateImage.imageHint}
               width={150}
               height={150}
-              className="rounded-full border-4 border-accent shadow-lg"
+              className="rounded-full border-4 border-primary shadow-lg"
             />
           )}
           {isStillPending ? (
