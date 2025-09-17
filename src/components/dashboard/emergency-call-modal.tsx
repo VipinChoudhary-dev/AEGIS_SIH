@@ -10,13 +10,12 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Siren, PhoneOff } from "lucide-react";
-import { useState, useEffect, useRef } from "react";
+import { Siren, Hospital, Building, Shield } from "lucide-react";
 
 type EmergencyCallModalProps = {
   isOpen: boolean;
   onClose: () => void;
-  onConfirmCall: () => void;
+  onConfirmCall: (service: string) => void;
 };
 
 export function EmergencyCallModal({
@@ -24,67 +23,48 @@ export function EmergencyCallModal({
   onClose,
   onConfirmCall,
 }: EmergencyCallModalProps) {
-  const [countdown, setCountdown] = useState(5);
-  const audioRef = useRef<HTMLAudioElement>(null);
 
-  useEffect(() => {
-    if (isOpen) {
-      setCountdown(5);
-      audioRef.current?.play().catch(console.error);
-    } else {
-      audioRef.current?.pause();
-      if(audioRef.current) {
-        audioRef.current.currentTime = 0;
-      }
-    }
-  }, [isOpen]);
-  
-  useEffect(() => {
-      if (isOpen && countdown > 0) {
-          const timer = setTimeout(() => setCountdown(countdown - 1), 1000);
-          return () => clearTimeout(timer);
-      } else if (isOpen && countdown === 0) {
-          onConfirmCall();
-      }
-  }, [isOpen, countdown, onConfirmCall]);
-
-  const handleCancel = () => {
-    onClose();
-  };
+  const handleServiceSelection = (service: string) => {
+    onConfirmCall(service);
+  }
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-md bg-destructive/90 backdrop-blur-lg border-red-500 text-destructive-foreground">
         <DialogHeader>
           <div className="flex justify-center mb-4">
-            <div className="p-4 bg-white/20 rounded-full animate-pulse">
+            <div className="p-4 bg-white/20 rounded-full">
               <Siren className="h-12 w-12 text-white" />
             </div>
           </div>
           <DialogTitle className="text-center text-3xl font-bold">
-            EMERGENCY CALL
+            EMERGENCY ASSISTANCE
           </DialogTitle>
           <DialogDescription className="text-center text-red-200">
-            Contacting authorities in...
+            Who do you need to contact?
           </DialogDescription>
         </DialogHeader>
 
-        <div className="py-4 flex flex-col items-center gap-6">
-            <div 
-                className="w-40 h-40 rounded-full border-8 border-red-400 flex items-center justify-center text-6xl font-bold text-white"
-                style={{'--value': countdown * 20} as React.CSSProperties}
-            >
-                {countdown}
-            </div>
+        <div className="grid grid-cols-1 gap-4 py-4">
+            <Button onClick={() => handleServiceSelection('Police')} size="lg" variant="secondary" className="h-16 text-lg">
+                <Shield className="mr-3" />
+                Police
+            </Button>
+            <Button onClick={() => handleServiceSelection('Hospital')} size="lg" variant="secondary" className="h-16 text-lg">
+                <Hospital className="mr-3" />
+                Hospital
+            </Button>
+            <Button onClick={() => handleServiceSelection('Local Authorities')} size="lg" variant="secondary" className="h-16 text-lg">
+                <Building className="mr-3" />
+                Local Authorities
+            </Button>
         </div>
 
         <DialogFooter>
-          <Button onClick={handleCancel} variant="secondary" className="w-full text-lg py-6">
-            <PhoneOff className="mr-2" />
-            Cancel Call
+          <Button onClick={onClose} variant="ghost" className="w-full">
+            Cancel
           </Button>
         </DialogFooter>
-        <audio ref={audioRef} src="https://assets.mixkit.co/sfx/preview/mixkit-police-siren-us-1643.mp3" loop />
       </DialogContent>
     </Dialog>
   );

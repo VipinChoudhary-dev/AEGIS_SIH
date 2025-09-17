@@ -112,11 +112,11 @@ export function DashboardClient({
     setIsEmergencyCallModalOpen(true);
   };
   
-  const handleConfirmEmergencyCall = () => {
-    console.log("Simulating emergency call to police...");
+  const handleConfirmEmergencyCall = (service: string) => {
+    console.log(`Simulating emergency call to ${service}...`);
     toast({
-        title: "Emergency Call Placed (Simulation)",
-        description: "Authorities have been notified of your location.",
+        title: `Emergency Call Placed (Simulation)`,
+        description: `Contacting ${service} with your location.`,
         variant: "destructive",
     });
     setIsEmergencyCallModalOpen(false);
