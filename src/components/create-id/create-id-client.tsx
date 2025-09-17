@@ -10,7 +10,6 @@ import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { createDigitalId, CreateIdFormValues } from "@/lib/actions";
 import { Loader2 } from "lucide-react";
 import Image from "next/image";
 import { useToast } from "@/hooks/use-toast";
@@ -45,26 +44,13 @@ function CreateIdForm() {
     });
 
     function onSubmit(values: z.infer<typeof formSchema>) {
-        startTransition(async () => {
-            try {
-                const formData: CreateIdFormValues = {
-                    username,
-                    ...values,
-                };
-                await createDigitalId(formData);
-                toast({
-                  title: "Digital ID Created Successfully!",
-                  description: "Your secure ID has been generated.",
-                })
-                setIsIdCreated(true);
-            } catch (error) {
-                console.error(error);
-                toast({
-                  title: "Error",
-                  description: "Failed to create Digital ID. Please try again.",
-                  variant: "destructive"
-                });
-            }
+        // Simulate ID creation without calling the backend
+        startTransition(() => {
+          toast({
+            title: "Digital ID Created Successfully!",
+            description: "Your secure ID has been generated.",
+          })
+          setIsIdCreated(true);
         });
     }
 

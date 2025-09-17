@@ -56,18 +56,14 @@ export type CreateIdFormValues = {
 }
 
 export async function createDigitalId(values: CreateIdFormValues): Promise<CreateDigitalIdOutput> {
-    try {
-        const result = await createDigitalIdFlow({
-            username: values.username,
-            idType: values.idType,
-            idNumber: values.idNumber,
-            emergencyContact: values.emergencyContact,
-        });
-        // In a real app, you would save this to a database
-        console.log("Digital ID Created:", { username: values.username, signature: result.digitalSignature });
-        return result;
-    } catch (error) {
-        console.error("Error creating digital ID:", error);
-        throw new Error("Failed to create digital ID.");
-    }
+    // This is now a mock function, as the AI flow is bypassed in the client.
+    console.log("Mock Digital ID Created:", { username: values.username });
+    const mockSignature = `mock_sig_${new Date().getTime()}_${Math.random().toString(36).substring(2, 15)}`;
+    const validUntil = new Date();
+    validUntil.setDate(validUntil.getDate() + 7);
+
+    return Promise.resolve({
+        digitalSignature: mockSignature,
+        validUntil: validUntil.toISOString(),
+    });
 }
