@@ -3,10 +3,7 @@
 'use client';
 import { DashboardClient } from "@/components/dashboard/dashboard-client";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Suspense, useState, useTransition } from "react";
-import { NftCertificateDialog } from "@/components/dashboard/nft-certificate-dialog";
-import { createDigitalId } from "@/lib/actions";
-import type { CreateDigitalIdOutput } from "@/ai/flows/create-digital-id";
+import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 
 function DashboardFallback() {

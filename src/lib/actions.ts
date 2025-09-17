@@ -2,7 +2,7 @@
 "use server";
 
 import { customizeGuardianAngelWarning, CustomizeGuardianAngelWarningOutput } from "@/ai/flows/customize-guardian-angel-warning";
-import { createDigitalId as createDigitalIdFlow, CreateDigitalIdOutput } from "@/ai/flows/create-digital-id";
+import { createDigitalId as createDigitalIdFlow, CreateDigitalIdOutput, CreateDigitalIdInput } from "@/ai/flows/create-digital-id";
 import type { Incident } from "./mock-data";
 
 export async function getGuardianAngelWarning(
@@ -50,7 +50,7 @@ export async function logStealthSOS(
 
 export type CreateIdFormValues = {
     username: string;
-    idType: 'passport' | 'aadhaar';
+    idType: string;
     idNumber: string;
     emergencyContact: string;
 }
