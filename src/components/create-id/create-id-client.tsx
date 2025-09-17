@@ -32,7 +32,6 @@ function CreateIdForm() {
     const searchParams = useSearchParams();
     const username = searchParams.get('username') || 'Guest';
     const [isPending, startTransition] = useTransition();
-    const [isIdCreated, setIsIdCreated] = useState(false);
     const { toast } = useToast();
 
     const form = useForm<z.infer<typeof formSchema>>({
@@ -44,38 +43,17 @@ function CreateIdForm() {
     });
 
     function onSubmit(values: z.infer<typeof formSchema>) {
-        // Simulate ID creation without calling the backend
         startTransition(() => {
           toast({
             title: "Digital ID Created Successfully!",
             description: "Your secure ID has been generated.",
-          })
-          setIsIdCreated(true);
+          });
+          router.push(`/dashboard?username=${encodeURIComponent(username)}`);
         });
     }
 
     const handleSkip = () => {
         router.push(`/dashboard?username=${encodeURIComponent(username)}`);
-    }
-
-    const goToDashboard = () => {
-        router.push(`/dashboard?username=${encodeURIComponent(username)}`);
-    }
-
-    if(isIdCreated) {
-        return (
-            <div className="flex flex-col items-center gap-6">
-                <Image 
-                    src="https://storage.googleapis.com/aegis-app-prompt-gallery/blockchain-id.png"
-                    alt="Blockchain ID"
-                    width={1280}
-                    height={720}
-                    className="w-full h-auto rounded-lg shadow-lg border-2 border-primary/50"
-                    data-ai-hint="futuristic id card"
-                />
-                <Button onClick={goToDashboard} className="w-full">Proceed to Dashboard</Button>
-            </div>
-        )
     }
 
     return (
