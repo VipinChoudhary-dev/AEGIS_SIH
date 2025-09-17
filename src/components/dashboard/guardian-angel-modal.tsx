@@ -9,9 +9,8 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { AlertTriangle, Shield, Check } from "lucide-react";
+import { AlertTriangle, Shield, Check, Bot } from "lucide-react";
 import type { CustomizeGuardianAngelWarningOutput } from "@/ai/flows/customize-guardian-angel-warning";
-import { Skeleton } from "../ui/skeleton";
 
 type GuardianAngelModalProps = {
   isOpen: boolean;
@@ -43,14 +42,7 @@ export function GuardianAngelModal({
           </DialogDescription>
         </DialogHeader>
         <div className="py-4 space-y-4">
-          {isPending || !warningData ? (
-             <div className="space-y-4">
-                <Skeleton className="h-8 w-full bg-white/10" />
-                <Skeleton className="h-4 w-3/4 bg-white/10" />
-                <Skeleton className="h-4 w-full bg-white/10" />
-                <Skeleton className="h-4 w-1/2 bg-white/10" />
-             </div>
-          ) : (
+          {warningData && (
             <>
               <div className="p-4 bg-secondary/50 rounded-lg">
                 <p className="font-semibold text-foreground text-center">
@@ -60,6 +52,11 @@ export function GuardianAngelModal({
               <div>
                 <h4 className="font-semibold mb-2 flex items-center gap-2">
                   <Shield className="h-5 w-5 text-primary" /> Suggested Actions:
+                  {isPending && (
+                    <span className="text-xs text-muted-foreground flex items-center gap-1">
+                      <Bot className="h-4 w-4 animate-spin"/> Customizing...
+                    </span>
+                  )}
                 </h4>
                 <ul className="space-y-2 list-inside">
                   {warningData.suggestedActions.map((action, index) => (

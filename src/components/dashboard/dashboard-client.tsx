@@ -44,16 +44,27 @@ export function DashboardClient({
   useEffect(() => {
     if (isPointInPolygon(userPosition, DANGER_ZONE_POLYGON)) {
       if (!isGuardianModalOpen && !guardianAngelWarning) {
+        const nearestIncident = MOCK_INCIDENTS[1];
+        // Show initial warning immediately
+        setGuardianAngelWarning({
+          warningMessage: `High-risk zone entered: ${nearestIncident.type} reported nearby.`,
+          suggestedActions: [
+            "Be aware of your surroundings.",
+            "Avoid walking alone if possible.",
+            "Have your phone ready."
+          ]
+        });
+        setIsGuardianModalOpen(true);
+
+        // Then, fetch the customized AI warning
         startTransition(async () => {
-          const nearestIncident = MOCK_INCIDENTS[1];
           const warning = await getGuardianAngelWarning(nearestIncident, "a dense urban area");
           setGuardianAngelWarning(warning);
-          setIsGuardianModalOpen(true);
         });
       }
     } else {
-      setGuardianAngelWarning(null);
-      if (isGuardianModalOpen) {
+      if (guardianAngelWarning) {
+        setGuardianAngelWarning(null);
         setIsGuardianModalOpen(false);
       }
     }
@@ -119,6 +130,15 @@ export function DashboardClient({
         });
     }
   };
+  
+  const handleCloseGuardianModal = () => {
+    setIsGuardianModalOpen(false);
+    // We set warning to null after a delay to allow the dialog to animate out
+    setTimeout(() => {
+      setGuardianAngelWarning(null);
+    }, 300);
+  };
+
 
   return (
     <>
@@ -171,7 +191,7 @@ export function DashboardClient({
       </SidebarInset>
       <GuardianAngelModal
         isOpen={isGuardianModalOpen}
-        onClose={() => setIsGuardianModalOpen(false)}
+        onClose={handleCloseGuardianModal}
         warningData={guardianAngelWarning}
         isPending={isPending}
       />
