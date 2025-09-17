@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useState, useEffect, useCallback, useTransition } from "react";
@@ -20,10 +21,8 @@ import { MapLegend } from "./map-legend";
 
 export function DashboardClient({ 
     username,
-    onIssueNft,
 }: { 
     username: string;
-    onIssueNft: () => void;
 }) {
   const [userPosition, setUserPosition] = useState({ lat: 34.048, lng: -118.245 });
   const [isPsychoSafetyEnabled, setIsPsychoSafetyEnabled] = useState(false);
@@ -142,7 +141,6 @@ export function DashboardClient({
   return (
     <>
       <DashboardSidebar 
-        onIssueNft={onIssueNft} 
         onPsychoSafetyToggle={() => setIsPsychoSafetyCardVisible(prev => !prev)} 
         onSosToggle={() => setIsSosCardVisible(prev => !prev)}
         onEmergencyCall={handleEmergencyCall}

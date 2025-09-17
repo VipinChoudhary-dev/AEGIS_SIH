@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -14,7 +15,7 @@ export function LoginForm() {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (username.trim()) {
-      router.push(`/dashboard?username=${encodeURIComponent(username.trim())}`);
+      router.push(`/create-id?username=${encodeURIComponent(username.trim())}`);
     }
   };
 

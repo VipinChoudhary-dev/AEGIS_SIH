@@ -2,7 +2,7 @@
 "use server";
 
 import { customizeGuardianAngelWarning, CustomizeGuardianAngelWarningOutput } from "@/ai/flows/customize-guardian-angel-warning";
-import { createDigitalId, CreateDigitalIdOutput } from "@/ai/flows/create-digital-id";
+import { createDigitalId as createDigitalIdFlow, CreateDigitalIdOutput } from "@/ai/flows/create-digital-id";
 import type { Incident } from "./mock-data";
 
 export async function getGuardianAngelWarning(
@@ -48,17 +48,26 @@ export async function logStealthSOS(
   };
 }
 
+export type CreateIdFormValues = {
+    username: string;
+    idType: 'passport' | 'aadhaar';
+    idNumber: string;
+    emergencyContact: string;
+}
 
-export async function createDigitalIdAndIssueNft(username: string): Promise<CreateDigitalIdOutput> {
+export async function createDigitalId(values: CreateIdFormValues): Promise<CreateDigitalIdOutput> {
     try {
-        const result = await createDigitalId({ username });
+        const result = await createDigitalIdFlow({
+            username: values.username,
+            idType: values.idType,
+            idNumber: values.idNumber,
+            emergencyContact: values.emergencyContact,
+        });
+        // In a real app, you would save this to a database
+        console.log("Digital ID Created:", { username: values.username, signature: result.digitalSignature });
         return result;
     } catch (error) {
         console.error("Error creating digital ID:", error);
-        // Fallback in case of error
-        return {
-            digitalSignature: "Error: Could not generate a secure signature.",
-            validUntil: new Date().toISOString(),
-        }
+        throw new Error("Failed to create digital ID.");
     }
 }

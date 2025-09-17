@@ -14,6 +14,9 @@ import {add} from 'date-fns';
 
 const CreateDigitalIdInputSchema = z.object({
   username: z.string().describe('The name of the user to create the ID for.'),
+  idType: z.string().describe('The type of identification document (e.g., Passport, Aadhaar).'),
+  idNumber: z.string().describe('The identification number from the document.'),
+  emergencyContact: z.string().describe('The name or number of an emergency contact.'),
 });
 export type CreateDigitalIdInput = z.infer<typeof CreateDigitalIdInputSchema>;
 
@@ -41,9 +44,12 @@ const prompt = ai.definePrompt({
 
   Your purpose is to generate a unique, secure, and tamper-proof digital signature for a tourist's temporary ID. This signature acts as a blockchain-style entry.
 
-  The signature should be a SHA-256 like hash based on the tourist's name and a secure, unguessable salt based on the current timestamp.
+  The signature should be a SHA-256 like hash based on the tourist's name, their ID document, and a secure, unguessable salt based on the current timestamp.
 
   Tourist Name: {{username}}
+  ID Type: {{idType}}
+  ID Number: {{idNumber}}
+  Emergency Contact: {{emergencyContact}}
   Timestamp: ${new Date().toISOString()}
 
   Generate the unique digital signature.

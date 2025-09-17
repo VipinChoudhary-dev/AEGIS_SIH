@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useSearchParams } from "next/navigation";
@@ -15,7 +16,7 @@ import {
   SidebarSeparator,
 } from "../ui/sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
-import { ShieldCheck, HeartPulse, LogOut, PanelLeft, MessageSquareWarning, Phone, Globe } from "lucide-react";
+import { HeartPulse, LogOut, PanelLeft, MessageSquareWarning, Phone, Globe } from "lucide-react";
 import { Button } from "../ui/button";
 import { useSidebar } from "../ui/sidebar";
 import Link from "next/link";
@@ -33,13 +34,12 @@ import { LANGUAGES } from "@/lib/locales/languages";
 // This is a placeholder for the actual props that would be passed from the main client component
 interface DashboardSidebarProps {
   onPsychoSafetyToggle?: () => void;
-  onIssueNft?: () => void;
   onSosToggle?: () => void;
   onEmergencyCall?: () => void;
 }
 
 
-export function DashboardSidebar({ onPsychoSafetyToggle, onIssueNft, onSosToggle, onEmergencyCall }: DashboardSidebarProps) {
+export function DashboardSidebar({ onPsychoSafetyToggle, onSosToggle, onEmergencyCall }: DashboardSidebarProps) {
   const { toggleSidebar, state } = useSidebar();
   const searchParams = useSearchParams();
   const username = searchParams.get("username") || "Guest";
@@ -79,12 +79,6 @@ export function DashboardSidebar({ onPsychoSafetyToggle, onIssueNft, onSosToggle
                    >
                      <HeartPulse />
                      <span>{t('psychoSafety')}</span>
-                   </SidebarMenuButton>
-                 </SidebarMenuItem>
-                 <SidebarMenuItem>
-                   <SidebarMenuButton onClick={onIssueNft} tooltip={t('issueDigitalId')}>
-                     <ShieldCheck />
-                     <span>{t('issueDigitalId')}</span>
                    </SidebarMenuButton>
                  </SidebarMenuItem>
                   <SidebarMenuItem>
