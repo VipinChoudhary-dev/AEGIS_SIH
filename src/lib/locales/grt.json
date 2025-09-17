@@ -3,12 +3,15 @@
   "safetyTools": "Chel∙aniko A∙bachengatgiparang",
   "enablePsychoSafety": "Psycho-Safety-ko On∙bo",
   "psychoSafety": "Psycho-Safety",
-  "issueDigitalId": "Digital ID-ko On∙bo",
   "sendSosAlert": "SOS Mikrakataniko Watatbo",
   "sendSOS": "SOS Watatbo",
   "emergencyCall": "Emergency Call",
   "settings": "Settings",
   "selectLanguage": "Ku∙sikko Se∙okbo",
   "language": "Ku∙sik",
-  "userStatus": "Chel∙a • Gital"
+  "userStatus": "Chel∙a • Gital",
+  "digitalId": "Digital ID",
+  "viewDigitalId": "Digital ID-ko Ni∙bo",
+  "collectibles": "Man∙giparang",
+  "viewCollectibles": "Man∙giparangko Ni∙bo"
 }

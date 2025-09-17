@@ -3,12 +3,15 @@
   "safetyTools": "Himsawnna Thilte",
   "enablePsychoSafety": "Psycho-Safety On Rawh",
   "psychoSafety": "Psycho-Safety",
-  "issueDigitalId": "Digital ID Pek Chhuak Rawh",
   "sendSosAlert": "SOS Vaukhan Sawn Rawh",
   "sendSOS": "SOS Sawn Rawh",
   "emergencyCall": "Emergency Call",
   "settings": "Settings",
   "selectLanguage": "Ṭawng Thlang Rawh",
   "language": "Ṭawng",
-  "userStatus": "Him • Nemngheh"
+  "userStatus": "Him • Nemngheh",
+  "digitalId": "Digital ID",
+  "viewDigitalId": "Digital ID En Rawh",
+  "collectibles": "Khawlkahwm",
+  "viewCollectibles": "Khawlkahwm En Rawh"
 }

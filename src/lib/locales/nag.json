@@ -3,12 +3,15 @@
   "safetyTools": "Hifazot Kora Tools",
   "enablePsychoSafety": "Psycho-Safety Enable Kori Bi",
   "psychoSafety": "Psycho-Safety",
-  "issueDigitalId": "Digital ID Diya",
   "sendSosAlert": "SOS Alert Pathai Diya",
   "sendSOS": "SOS Pathai Diya",
   "emergencyCall": "Emergency Call",
   "settings": "Settings",
   "selectLanguage": "Bhasha Select Kori Bi",
   "language": "Bhasha",
-  "userStatus": "Hifazot Ase • Verified"
+  "userStatus": "Hifazot Ase • Verified",
+  "digitalId": "Digital ID",
+  "viewDigitalId": "Digital ID Sabi",
+  "collectibles": "Collectibles",
+  "viewCollectibles": "Collectibles Sabi"
 }

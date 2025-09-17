@@ -75,9 +75,9 @@ export function DashboardSidebar({ onPsychoSafetyToggle, onSosToggle, onEmergenc
               <SidebarGroupLabel>{t('safetyTools')}</SidebarGroupLabel>
               <SidebarMenu>
                 <SidebarMenuItem>
-                   <SidebarMenuButton onClick={onViewDigitalId} tooltip="View Digital ID">
+                   <SidebarMenuButton onClick={onViewDigitalId} tooltip={t('viewDigitalId')}>
                      <Fingerprint />
-                     <span>Digital ID</span>
+                     <span>{t('digitalId')}</span>
                    </SidebarMenuButton>
                  </SidebarMenuItem>
                  <SidebarMenuItem>
@@ -102,9 +102,9 @@ export function DashboardSidebar({ onPsychoSafetyToggle, onSosToggle, onEmergenc
                    </SidebarMenuButton>
                  </SidebarMenuItem>
                  <SidebarMenuItem>
-                    <SidebarMenuButton onClick={onToggleNftCollectible} tooltip="View Collectibles">
+                    <SidebarMenuButton onClick={onToggleNftCollectible} tooltip={t('viewCollectibles')}>
                       <Award />
-                      <span>Collectibles</span>
+                      <span>{t('collectibles')}</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
               </SidebarMenu>

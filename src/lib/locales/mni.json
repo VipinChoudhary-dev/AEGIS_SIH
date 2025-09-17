@@ -3,12 +3,15 @@
   "safetyTools": "τών-ঙাকলম্বশিং",
   "enablePsychoSafety": "साइको-सेफ्टी सक्षम तौ",
   "psychoSafety": "साइको-सेफ्टी",
-  "issueDigitalId": "ডিজিটাল আইডি पीथोक",
   "sendSosAlert": "SOS चेरथang थारो",
   "sendSOS": "SOS थारो",
   "emergencyCall": "জরুরী কল",
   "settings": "সেটিংস",
   "selectLanguage": "अम भाषा खान",
   "language": "भाषा",
-  "userStatus": " सुरक्षित • सत्यापित"
+  "userStatus": " सुरक्षित • सत्यापित",
+  "digitalId": "ডিজিটাল আইডি",
+  "viewDigitalId": "ডিজিটাল আইডি येংङू",
+  "collectibles": "থিনজিনফমশিং",
+  "viewCollectibles": "থিনজিনফমশিং येংङू"
 }

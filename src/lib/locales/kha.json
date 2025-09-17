@@ -3,12 +3,15 @@
   "safetyTools": "Ki Tiar Ïada",
   "enablePsychoSafety": "Pynshait ïa ka Psycho-Safety",
   "psychoSafety": "Psycho-Safety",
-  "issueDigitalId": "Pynmih ïa ka Digital ID",
   "sendSosAlert": "Phah ïa ka Jingmaham SOS",
   "sendSOS": "Phah SOS",
   "emergencyCall": "Phone Kyrkieh",
   "settings": "Ki Jingpynbeit",
   "selectLanguage": "Jied ïa ka Ktien",
   "language": "Ktien",
-  "userStatus": "Shngaiñ • La Pynthikna"
+  "userStatus": "Shngaiñ • La Pynthikna",
+  "digitalId": "Digital ID",
+  "viewDigitalId": "Peit ïa ka Digital ID",
+  "collectibles": "Ki Jinglum",
+  "viewCollectibles": "Peit ïa ki Jinglum"
 }

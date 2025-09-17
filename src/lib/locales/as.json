@@ -3,12 +3,15 @@
   "safetyTools": "সুৰক্ষা সঁজুলি",
   "enablePsychoSafety": "চাইকো-সুৰক্ষা সক্ষম কৰক",
   "psychoSafety": "চাইকো-সুৰক্ষা",
-  "issueDigitalId": "ডিজিটেল আইডি জাৰি কৰক",
   "sendSosAlert": "SOS সতৰ্কবাৰ্তা পঠাওক",
   "sendSOS": "SOS পঠাওক",
   "emergencyCall": "জৰুৰীকালীন কল",
   "settings": "ছেটিংছ",
   "selectLanguage": "এটা ভাষা বাছনি কৰক",
   "language": "ভাষা",
-  "userStatus": "নিৰাপদ • সত্যাपित"
+  "userStatus": "নিৰাপদ • সত্যাपित",
+  "digitalId": "ডিজিটেল আইডি",
+  "viewDigitalId": "ডিজিটেল আইডি চাওক",
+  "collectibles": "সংগ্ৰহযোগ্য বস্তু",
+  "viewCollectibles": "সংগ্ৰহযোগ্য বস্তু চাওক"
 }

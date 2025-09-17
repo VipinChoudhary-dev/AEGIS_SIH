@@ -3,12 +3,15 @@
   "safetyTools": "Safety Tools",
   "enablePsychoSafety": "Enable Psycho-Safety",
   "psychoSafety": "Psycho-Safety",
-  "issueDigitalId": "Issue Digital ID",
   "sendSosAlert": "Send SOS Alert",
   "sendSOS": "Send SOS",
   "emergencyCall": "Emergency Call",
   "settings": "Settings",
   "selectLanguage": "Select a Language",
   "language": "Language",
-  "userStatus": "Safe • Verified"
+  "userStatus": "Safe • Verified",
+  "digitalId": "Digital ID",
+  "viewDigitalId": "View Digital ID",
+  "collectibles": "Collectibles",
+  "viewCollectibles": "View Collectibles"
 }
