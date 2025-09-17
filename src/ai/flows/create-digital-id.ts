@@ -39,20 +39,22 @@ export async function createDigitalId(
 const prompt = ai.definePrompt({
   name: 'createDigitalIdPrompt',
   input: {schema: CreateDigitalIdInputSchema},
-  output: {schema: z.object({ digitalSignature: z.string() })},
+  output: {schema: CreateDigitalIdOutputSchema},
   prompt: `You are a secure digital identity generator for a tourist safety application.
 
   Your purpose is to generate a unique, secure, and tamper-proof digital signature for a tourist's temporary ID. This signature acts as a blockchain-style entry.
 
   The signature should be a SHA-256 like hash based on the tourist's name, their ID document, and a secure, unguessable salt based on the current timestamp.
 
+  The ID should be valid for 7 days from the moment of creation.
+
   Tourist Name: {{username}}
   ID Type: {{idType}}
   ID Number: {{idNumber}}
   Emergency Contact: {{emergencyContact}}
-  Timestamp: ${new Date().toISOString()}
+  Current Timestamp: ${new Date().toISOString()}
 
-  Generate the unique digital signature.
+  Generate the unique digital signature and calculate the validUntil date.
   `,
 });
 
@@ -64,15 +66,11 @@ const createDigitalIdFlow = ai.defineFlow(
   },
   async (input) => {
     const {output} = await prompt(input);
-    const validUntil = add(new Date(), { days: 7 });
 
-    if (!output?.digitalSignature) {
-      throw new Error("AI failed to generate a digital signature.");
+    if (!output?.digitalSignature || !output?.validUntil) {
+      throw new Error("AI failed to generate a complete digital signature.");
     }
 
-    return {
-      digitalSignature: output.digitalSignature,
-      validUntil: validUntil.toISOString(),
-    };
+    return output;
   }
 );
