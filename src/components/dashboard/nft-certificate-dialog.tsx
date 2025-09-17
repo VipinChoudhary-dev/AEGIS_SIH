@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import {
@@ -10,31 +11,25 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Copy, ShieldCheck, CalendarClock, Fingerprint } from "lucide-react";
+import { QrCode, ShieldCheck } from "lucide-react";
 import Image from "next/image";
 import { useToast } from "@/hooks/use-toast";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import type { CreateDigitalIdOutput } from "@/ai/flows/create-digital-id";
-import { Skeleton } from "../ui/skeleton";
-import { format } from "date-fns";
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 
 type NftCertificateDialogProps = {
   isOpen: boolean;
   onClose: () => void;
   username: string;
-  nftData: CreateDigitalIdOutput | null;
-  isPending: boolean;
 };
 
 export function NftCertificateDialog({
   isOpen,
   onClose,
   username,
-  nftData,
-  isPending,
 }: NftCertificateDialogProps) {
   const { toast } = useToast();
-  const certificateImage = PlaceHolderImages.find(img => img.id === 'nft-certificate-badge');
+  const qrCodeImage = PlaceHolderImages.find(img => img.id === 'qr-code-placeholder');
 
   const handleCopy = (textToCopy: string, type: string) => {
     navigator.clipboard.writeText(textToCopy);
@@ -44,11 +39,9 @@ export function NftCertificateDialog({
     });
   };
 
-  const isStillPending = isPending || !nftData;
-
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-lg bg-black/30 backdrop-blur-lg border-white/20">
+      <DialogContent className="sm:max-w-md bg-black/30 backdrop-blur-lg border-white/20">
         <DialogHeader>
           <div className="flex justify-center mb-4">
             <div className="p-3 bg-primary/10 rounded-full">
@@ -56,60 +49,45 @@ export function NftCertificateDialog({
             </div>
           </div>
           <DialogTitle className="text-center text-2xl font-bold">
-            {isStillPending ? "Issuing Digital ID..." : "Secure Digital ID Issued!"}
+            Secure Digital ID
           </DialogTitle>
           <DialogDescription className="text-center">
-            {isStillPending 
-              ? "Please wait while we generate your secure credential." 
-              : `Congratulations, ${username}! Your secure digital identity is ready.`
-            }
+            This is your secure digital identity for this trip.
           </DialogDescription>
         </DialogHeader>
 
         <div className="py-4 flex flex-col items-center gap-6">
-          {certificateImage && (
-            <Image
-              src={certificateImage.imageUrl}
-              alt={certificateImage.description}
-              data-ai-hint={certificateImage.imageHint}
-              width={150}
-              height={150}
-              className="rounded-full border-4 border-primary shadow-lg"
+           <Avatar className="size-24 border-4 border-primary">
+            <AvatarImage
+              src={`https://api.dicebear.com/8.x/adventurer/svg?seed=${username}`}
+              alt={username}
             />
-          )}
-          {isStillPending ? (
-            <div className="w-full space-y-4 pt-4">
-                <Skeleton className="h-12 w-full bg-white/10" />
-                <Skeleton className="h-12 w-full bg-white/10" />
-            </div>
-          ) : (
-            <div className="w-full space-y-4 text-sm">
-                <div className="space-y-1">
-                    <p className="font-medium text-muted-foreground flex items-center gap-2"><Fingerprint className="size-4"/> <span>Digital Signature (Mock)</span></p>
-                    <div className="flex items-center gap-2 rounded-md bg-secondary p-2">
-                        <code className="font-code text-secondary-foreground break-all text-xs">
-                            {nftData.digitalSignature}
-                        </code>
-                        <Button variant="ghost" size="icon" className="h-7 w-7 flex-shrink-0" onClick={() => handleCopy(nftData.digitalSignature, "Digital Signature")}>
-                            <Copy className="h-4 w-4" />
-                        </Button>
-                    </div>
+            <AvatarFallback>{username.charAt(0).toUpperCase()}</AvatarFallback>
+          </Avatar>
+          <h3 className="text-xl font-semibold">{username}</h3>
+          
+          <div className="w-full space-y-2 text-sm text-center">
+              <p className="font-medium text-muted-foreground flex items-center justify-center gap-2"><QrCode className="size-4"/> <span>Verifiable QR Code</span></p>
+              {qrCodeImage && (
+                <div className="flex justify-center p-4 bg-white rounded-lg">
+                    <Image 
+                        src={qrCodeImage.imageUrl}
+                        alt={qrCodeImage.description}
+                        data-ai-hint={qrCodeImage.imageHint}
+                        width={200}
+                        height={200}
+                    />
                 </div>
-                 <div className="space-y-1">
-                    <p className="font-medium text-muted-foreground flex items-center gap-2"><CalendarClock className="size-4"/> <span>Valid Until</span></p>
-                    <div className="flex items-center gap-2 rounded-md bg-secondary p-2">
-                        <code className="font-code text-secondary-foreground break-all">
-                           {format(new Date(nftData.validUntil), "PPPp")}
-                        </code>
-                    </div>
-                </div>
-            </div>
-          )}
+              )}
+               <p className="text-xs text-muted-foreground pt-2">
+                  Authorities can scan this QR code to verify your identity instantly.
+                </p>
+          </div>
         </div>
 
         <DialogFooter>
-          <Button onClick={onClose} className="w-full" disabled={isStillPending}>
-            {isStillPending ? "Please wait..." : "Awesome!"}
+          <Button onClick={onClose} className="w-full">
+            Close
           </Button>
         </DialogFooter>
       </DialogContent>

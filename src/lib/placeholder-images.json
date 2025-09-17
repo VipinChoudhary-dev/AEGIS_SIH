@@ -1,10 +1,10 @@
 {
   "placeholderImages": [
     {
-      "id": "nft-certificate-badge",
-      "description": "A futuristic digital badge for the NFT certificate.",
-      "imageUrl": "https://picsum.photos/seed/nftbadge/200/200",
-      "imageHint": "digital badge"
+      "id": "qr-code-placeholder",
+      "description": "A placeholder QR code for the digital ID.",
+      "imageUrl": "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=AegisSecureID-12345",
+      "imageHint": "qr code"
     }
   ]
 }
