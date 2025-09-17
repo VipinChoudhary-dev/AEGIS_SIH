@@ -66,8 +66,12 @@ const createDigitalIdFlow = ai.defineFlow(
     const {output} = await prompt(input);
     const validUntil = add(new Date(), { days: 7 });
 
+    if (!output?.digitalSignature) {
+      throw new Error("AI failed to generate a digital signature.");
+    }
+
     return {
-      digitalSignature: output!.digitalSignature,
+      digitalSignature: output.digitalSignature,
       validUntil: validUntil.toISOString(),
     };
   }
