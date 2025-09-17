@@ -10,7 +10,7 @@
     {
       "id": "baby-rhino-nft",
       "description": "A collectible NFT of a cute baby rhino.",
-      "imageUrl": "https://picsum.photos/seed/rhino/400/400",
+      "imageUrl": "https://storage.googleapis.com/aegis-app-prompt-gallery/baby-rhino.png",
       "imageHint": "baby rhino"
     }
   ]
