@@ -30,6 +30,7 @@ export function DashboardClient({
   const [isDistressDetected, setIsDistressDetected] = useState(false);
   const [guardianAngelWarning, setGuardianAngelWarning] = useState<CustomizeGuardianAngelWarningOutput | null>(null);
   const [isGuardianModalOpen, setIsGuardianModalOpen] = useState(false);
+  const [hasShownWarning, setHasShownWarning] = useState(false);
   const [isEmergencyCallModalOpen, setIsEmergencyCallModalOpen] = useState(false);
   const [isSosCardVisible, setIsSosCardVisible] = useState(false);
   const [isPsychoSafetyCardVisible, setIsPsychoSafetyCardVisible] = useState(false);
@@ -43,7 +44,7 @@ export function DashboardClient({
 
   useEffect(() => {
     if (isPointInPolygon(userPosition, DANGER_ZONE_POLYGON)) {
-      if (!isGuardianModalOpen && !guardianAngelWarning) {
+      if (!hasShownWarning) {
         const nearestIncident = MOCK_INCIDENTS[1];
         // Show initial warning immediately
         setGuardianAngelWarning({
@@ -55,6 +56,7 @@ export function DashboardClient({
           ]
         });
         setIsGuardianModalOpen(true);
+        setHasShownWarning(true); // Mark that the warning has been shown
 
         // Then, fetch the customized AI warning
         startTransition(async () => {
@@ -63,12 +65,13 @@ export function DashboardClient({
         });
       }
     } else {
-      if (guardianAngelWarning) {
+      if (hasShownWarning) {
         setGuardianAngelWarning(null);
         setIsGuardianModalOpen(false);
+        setHasShownWarning(false); // Reset when user leaves the zone
       }
     }
-  }, [userPosition, isGuardianModalOpen, guardianAngelWarning]);
+  }, [userPosition, hasShownWarning]);
 
   useEffect(() => {
     let interval: NodeJS.Timeout;
@@ -133,10 +136,6 @@ export function DashboardClient({
   
   const handleCloseGuardianModal = () => {
     setIsGuardianModalOpen(false);
-    // We set warning to null after a delay to allow the dialog to animate out
-    setTimeout(() => {
-      setGuardianAngelWarning(null);
-    }, 300);
   };
 
 
