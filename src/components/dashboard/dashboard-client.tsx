@@ -116,7 +116,7 @@ export function DashboardClient({
     console.log(`Simulating emergency call to ${service}...`);
     toast({
         title: `Emergency Call Placed (Simulation)`,
-        description: `Contacting ${service} with your location.`,
+        description: `Contacting ${service} with your location: ${userPosition.lat.toFixed(4)}, ${userPosition.lng.toFixed(4)}.`,
         variant: "destructive",
     });
     setIsEmergencyCallModalOpen(false);
@@ -219,6 +219,7 @@ export function DashboardClient({
         isOpen={isEmergencyCallModalOpen}
         onClose={() => setIsEmergencyCallModalOpen(false)}
         onConfirmCall={handleConfirmEmergencyCall}
+        userLocation={userPosition}
        />
       <NftCertificateDialog
         isOpen={isIdModalOpen}
