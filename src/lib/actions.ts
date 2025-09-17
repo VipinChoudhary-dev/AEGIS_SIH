@@ -48,22 +48,16 @@ export async function logStealthSOS(
   };
 }
 
-export type CreateIdFormValues = {
-    username: string;
-    idType: string;
-    idNumber: string;
-    emergencyContact: string;
-}
 
-export async function createDigitalId(values: CreateIdFormValues): Promise<CreateDigitalIdOutput> {
-    // This is now a mock function, as the AI flow is bypassed in the client.
-    console.log("Mock Digital ID Created:", { username: values.username });
-    const mockSignature = `mock_sig_${new Date().getTime()}_${Math.random().toString(36).substring(2, 15)}`;
-    const validUntil = new Date();
-    validUntil.setDate(validUntil.getDate() + 7);
-
-    return Promise.resolve({
-        digitalSignature: mockSignature,
-        validUntil: validUntil.toISOString(),
-    });
+export async function createDigitalId(values: CreateDigitalIdInput): Promise<CreateDigitalIdOutput> {
+    try {
+        const result = await createDigitalIdFlow(values);
+        if (!result.digitalSignature || !result.validUntil) {
+            throw new Error("AI flow did not return a valid ID.");
+        }
+        return result;
+    } catch (error) {
+        console.error("Error creating digital ID:", error);
+        throw new Error("Failed to create digital ID.");
+    }
 }

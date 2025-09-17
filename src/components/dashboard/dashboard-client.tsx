@@ -5,7 +5,7 @@
 import { useState, useEffect, useCallback, useTransition } from "react";
 import { MainMap } from "./main-map";
 import { GuardianAngelModal } from "./guardian-angel-modal";
-import { getGuardianAngelWarning, logStealthSOS } from "@/lib/actions";
+import { getGuardianAngelWarning, logStealthSOS, createDigitalId } from "@/lib/actions";
 import { isPointInPolygon } from "@/lib/map-utils";
 import { DANGER_ZONE_POLYGON, MOCK_INCIDENTS } from "@/lib/mock-data";
 import type { CustomizeGuardianAngelWarningOutput } from "@/ai/flows/customize-guardian-angel-warning";
@@ -18,6 +18,8 @@ import { EmergencyCallModal } from "./emergency-call-modal";
 import { Button } from "../ui/button";
 import { X } from "lucide-react";
 import { MapLegend } from "./map-legend";
+import { NftCertificateDialog } from "./nft-certificate-dialog";
+import type { CreateDigitalIdOutput } from "@/ai/flows/create-digital-id";
 
 export function DashboardClient({ 
     username,
@@ -33,6 +35,8 @@ export function DashboardClient({
   const [isEmergencyCallModalOpen, setIsEmergencyCallModalOpen] = useState(false);
   const [isSosCardVisible, setIsSosCardVisible] = useState(false);
   const [isPsychoSafetyCardVisible, setIsPsychoSafetyCardVisible] = useState(false);
+  const [isNftModalOpen, setIsNftModalOpen] = useState(false);
+  const [nftData, setNftData] = useState<CreateDigitalIdOutput | null>(null);
   const [isPending, startTransition] = useTransition();
 
   const { toast } = useToast();
@@ -137,6 +141,30 @@ export function DashboardClient({
     setIsGuardianModalOpen(false);
   };
 
+  const handleViewDigitalId = () => {
+    setIsNftModalOpen(true);
+    setNftData(null);
+    startTransition(async () => {
+        try {
+            const result = await createDigitalId({
+                username,
+                idType: "passport",
+                idNumber: "MOCK12345",
+                emergencyContact: "MOCK_CONTACT"
+            });
+            setNftData(result);
+        } catch (e) {
+            console.error(e);
+            toast({
+                title: "Error",
+                description: "Could not retrieve Digital ID.",
+                variant: "destructive",
+            });
+            setIsNftModalOpen(false);
+        }
+    })
+  }
+
 
   return (
     <>
@@ -144,6 +172,7 @@ export function DashboardClient({
         onPsychoSafetyToggle={() => setIsPsychoSafetyCardVisible(prev => !prev)} 
         onSosToggle={() => setIsSosCardVisible(prev => !prev)}
         onEmergencyCall={handleEmergencyCall}
+        onViewDigitalId={handleViewDigitalId}
       />
       <SidebarInset>
         <div className="h-dvh flex flex-col p-4 gap-4">
@@ -197,6 +226,13 @@ export function DashboardClient({
         onClose={() => setIsEmergencyCallModalOpen(false)}
         onConfirmCall={handleConfirmEmergencyCall}
        />
+      <NftCertificateDialog
+        isOpen={isNftModalOpen}
+        onClose={() => setIsNftModalOpen(false)}
+        username={username}
+        nftData={nftData}
+        isPending={isPending && !nftData}
+      />
     </>
   );
 }

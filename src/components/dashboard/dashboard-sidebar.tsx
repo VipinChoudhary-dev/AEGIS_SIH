@@ -16,7 +16,7 @@ import {
   SidebarSeparator,
 } from "../ui/sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
-import { HeartPulse, LogOut, PanelLeft, MessageSquareWarning, Phone, Globe } from "lucide-react";
+import { HeartPulse, LogOut, PanelLeft, MessageSquareWarning, Phone, Globe, Fingerprint } from "lucide-react";
 import { Button } from "../ui/button";
 import { useSidebar } from "../ui/sidebar";
 import Link from "next/link";
@@ -36,10 +36,11 @@ interface DashboardSidebarProps {
   onPsychoSafetyToggle?: () => void;
   onSosToggle?: () => void;
   onEmergencyCall?: () => void;
+  onViewDigitalId?: () => void;
 }
 
 
-export function DashboardSidebar({ onPsychoSafetyToggle, onSosToggle, onEmergencyCall }: DashboardSidebarProps) {
+export function DashboardSidebar({ onPsychoSafetyToggle, onSosToggle, onEmergencyCall, onViewDigitalId }: DashboardSidebarProps) {
   const { toggleSidebar, state } = useSidebar();
   const searchParams = useSearchParams();
   const username = searchParams.get("username") || "Guest";
@@ -72,6 +73,12 @@ export function DashboardSidebar({ onPsychoSafetyToggle, onSosToggle, onEmergenc
             <SidebarGroup>
               <SidebarGroupLabel>{t('safetyTools')}</SidebarGroupLabel>
               <SidebarMenu>
+                <SidebarMenuItem>
+                   <SidebarMenuButton onClick={onViewDigitalId} tooltip="View Digital ID">
+                     <Fingerprint />
+                     <span>Digital ID</span>
+                   </SidebarMenuButton>
+                 </SidebarMenuItem>
                  <SidebarMenuItem>
                    <SidebarMenuButton 
                      onClick={onPsychoSafetyToggle} 
